@@ -3,3 +3,8 @@ pandas
 joblib
 matplotlib
 scikit-learn
+huggingface_hub
+playwright
+torch
+transformers
+google-genai
