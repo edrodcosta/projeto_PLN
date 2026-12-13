@@ -28,10 +28,6 @@ from pathlib import Path
 
 import pandas as pd
 
-# ---------------------------------------------------------------------------
-# CONFIGURAÇÃO: caminhos relativos a data/raw. Aceita .csv ou .parquet e
-# padrões com * (útil para nomes compridos). Para ignorar uma fonte, mete None.
-# ---------------------------------------------------------------------------
 BASE_DIR = Path(__file__).resolve().parent
 RAW_DIR = BASE_DIR / "data" / "raw"
 OUT_DIR = BASE_DIR / "data" / "processed"
@@ -47,15 +43,12 @@ RAW_FILES = {
 
 LABELS = {"negative": 0, "neutral": 1, "positive": 2}
 
-# Títulos que a Booking gera automaticamente a partir da nota.
-# Se ficassem no texto, o modelo aprendia a nota pelo título (fuga de rótulo).
 AUTO_TITLES = {
     "exceptional", "superb", "fabulous", "very good", "good", "pleasant",
     "okay", "ok", "passable", "disappointing", "poor", "bad", "very poor",
     "review score",
 }
 
-# Campos "vazios" que não trazem informação.
 EMPTY_TOKENS = {"", "-", "--", ".", "n/a", "na", "none.", "nan", "\\n"}
 
 

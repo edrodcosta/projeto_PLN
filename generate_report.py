@@ -180,12 +180,7 @@ def report_path(hotel: str, ext: str) -> Path:
 
 
 def load_env_file(path: Path) -> str:
-    """
-    Lê variáveis de um ficheiro .env sem precisar do python-dotenv.
-    Aceita UTF-8, UTF-8 com BOM e UTF-16 (o que o PowerShell cria com `echo > .env`),
-    aspas à volta do valor, espaços e linhas `export VAR=...`.
-    Devolve uma mensagem de diagnóstico.
-    """
+
     if not path.exists():
         return f".env não encontrado em {path}"
     raw = path.read_bytes()

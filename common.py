@@ -43,9 +43,6 @@ def results_dir(name: str, binary: bool) -> Path:
     return d
 
 
-# ---------------------------------------------------------------------------
-# Argumentos comuns
-# ---------------------------------------------------------------------------
 def base_parser(description: str, max_per_class: int = 60_000) -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(description=description)
     ap.add_argument("--binary", action="store_true", help="só negative vs positive")
@@ -56,9 +53,7 @@ def base_parser(description: str, max_per_class: int = 60_000) -> argparse.Argum
     return ap
 
 
-# ---------------------------------------------------------------------------
 # Pré-processamento
-# ---------------------------------------------------------------------------
 # Não removemos stopwords: palavras como "not", "no", "never" mudam o
 # sentimento ("not clean"). Os bigramas do TF-IDF aproveitam-nas.
 _URL = re.compile(r"https?://\S+|www\.\S+")
@@ -89,9 +84,7 @@ def make_vectorizer(max_features: int = 150_000) -> TfidfVectorizer:
     )
 
 
-# ---------------------------------------------------------------------------
 # Split
-# ---------------------------------------------------------------------------
 def _create_split(max_eval: int = 100_000):
     """70/15/15 estratificado por classe+fonte. Val e teste limitados a max_eval."""
     if not DATA_FILE.exists():
@@ -151,9 +144,7 @@ def load_splits(binary: bool, max_per_class: int, resplit: bool = False):
     return train, val, test
 
 
-# ---------------------------------------------------------------------------
 # Avaliação
-# ---------------------------------------------------------------------------
 def compute_metrics(y_true, y_pred, labels) -> dict:
     p, r, f, _ = precision_recall_fscore_support(y_true, y_pred, labels=labels,
                                                  zero_division=0)
@@ -229,9 +220,7 @@ def top_features(vec, clf, n: int = 25) -> str:
     return "\n\n".join(lines)
 
 
-# ---------------------------------------------------------------------------
 # Treino genérico para modelos scikit-learn sobre TF-IDF
-# ---------------------------------------------------------------------------
 def run_sklearn_model(name: str, pretty: str, make_model, grid: list, param_name: str,
                       use_sample_weight: bool = False, description: str = ""):
     """
